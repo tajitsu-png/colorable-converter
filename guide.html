@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>使い方ガイド | 資料用カラー設計アドバイザー(Colorable Convert)</title>
+<meta name="description" content="資料用カラー設計アドバイザー(Colorable Convert)の概要・できること・使い方を解説するガイドページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Noto Sans JP', 'sans-serif'],
+          mono: ['JetBrains Mono', 'monospace']
+        }
+      }
+    }
+  }
+</script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+<header id="site-header" class="border-b border-slate-200 bg-white/90 backdrop-blur sticky top-0 z-40">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+    <a href="index.html" class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-600 to-indigo-700 flex items-center justify-center text-white shadow-md shrink-0">
+        <i class="fa-solid fa-swatchbook text-lg"></i>
+      </div>
+      <div>
+        <h1 class="text-base sm:text-lg font-bold leading-tight">資料用カラー設計アドバイザー</h1>
+        <p class="text-[11px] sm:text-xs text-slate-500 leading-tight">Colorable Convert &mdash; 使い方ガイド</p>
+      </div>
+    </a>
+    <a href="index.html" class="inline-flex items-center gap-2 text-xs font-semibold text-sky-700 bg-sky-50 border border-sky-200 rounded-full px-4 py-2 hover:bg-sky-100 transition">
+      <i class="fa-solid fa-arrow-left"></i> アプリに戻る
+    </a>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-10">
+
+  <!-- Hero -->
+  <section id="guide-hero" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10">
+    <p class="text-xs font-bold tracking-wider text-sky-600 mb-2">GUIDE / 使い方ガイド</p>
+    <h2 class="text-2xl sm:text-3xl font-black leading-snug mb-4">「文字色」と「背景色」の2色だけで、<br class="hidden sm:block">資料全体の配色を専門家レベルに整えるツールです。</h2>
+    <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+      このアプリは、スライドや資料でよく起きる「表紙は綺麗だが、本文・表・グラフになると配色が崩れる」という問題を解決するために作られました。あなたが指定した2色を土台に、WCAG(ウェブアクセシビリティの国際基準)に基づくコントラスト検証と、配色理論に基づいた役割色の自動設計を行い、資料全体で一貫した「同じ色の世界観」を作ります。
+    </p>
+  </section>
+
+  <!-- What is this -->
+  <section id="what-is-this" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10">
+    <h2 class="section-title"><i class="fa-solid fa-circle-info"></i>このアプリでできること</h2>
+    <div class="grid sm:grid-cols-2 gap-4 mt-6">
+      <div class="feature-box">
+        <i class="fa-solid fa-eye text-sky-600"></i>
+        <div>
+          <p class="feature-title">コントラストの自動診断</p>
+          <p class="feature-desc">文字色×背景色のコントラスト比をWCAG基準で計算し、本文として読みやすいかを判定します。</p>
+        </div>
+      </div>
+      <div class="feature-box">
+        <i class="fa-solid fa-palette text-sky-600"></i>
+        <div>
+          <p class="feature-title">15の役割色を自動展開</p>
+          <p class="feature-desc">背景・見出し・本文・主役色・強調色など、資料に必要な色をすべて自動で作成します。</p>
+        </div>
+      </div>
+      <div class="feature-box">
+        <i class="fa-solid fa-chart-column text-sky-600"></i>
+        <div>
+          <p class="feature-title">グラフ専用の配色ルール</p>
+          <p class="feature-desc">「主役データ」「比較データ」「注意」など、グラフで意味を持つ色を固定して一貫性を保ちます。</p>
+        </div>
+      </div>
+      <div class="feature-box">
+        <i class="fa-solid fa-triangle-exclamation text-sky-600"></i>
+        <div>
+          <p class="feature-title">NG配色の指摘</p>
+          <p class="feature-desc">読みにくい・伝わりにくい配色パターンを検出し、代わりに使うべき色を提案します。</p>
+        </div>
+      </div>
+      <div class="feature-box">
+        <i class="fa-solid fa-image text-sky-600"></i>
+        <div>
+          <p class="feature-title">画像として書き出し</p>
+          <p class="feature-desc">設計結果を「基本カラー設計表」「グラフ変換表」の2枚のPNG画像としてダウンロードできます。</p>
+        </div>
+      </div>
+      <div class="feature-box">
+        <i class="fa-solid fa-lock text-sky-600"></i>
+        <div>
+          <p class="feature-title">情報を外部送信しない</p>
+          <p class="feature-desc">すべての処理はブラウザの中だけで行われます。入力した色が外部サーバーに送信・保存されることはありません。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who is this for -->
+  <section id="who-is-this-for" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10">
+    <h2 class="section-title"><i class="fa-solid fa-user-group"></i>こんな方におすすめです</h2>
+    <ul class="grid sm:grid-cols-2 gap-3 mt-5 text-sm">
+      <li class="usecase-item">提案資料・営業資料のデザインに毎回悩んでいる方</li>
+      <li class="usecase-item">ブランドカラーはあるが、スライドやグラフへの展開方法が分からない方</li>
+      <li class="usecase-item">配色の可読性(アクセシビリティ)に配慮した資料を作りたい方</li>
+      <li class="usecase-item">複数人で資料を作る際に、配色ルールを統一したい方</li>
+      <li class="usecase-item">デザイナーに頼らず、その場で配色案を確認したいコンサルタント・マーケター</li>
+      <li class="usecase-item">レポート・ダッシュボードのグラフ配色を整えたい分析担当者</li>
+    </ul>
+  </section>
+
+  <!-- How to use -->
+  <section id="how-to-use" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10">
+    <h2 class="section-title"><i class="fa-solid fa-list-ol"></i>使い方(3ステップ)</h2>
+
+    <div class="space-y-6 mt-6">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="flex-1">
+          <p class="step-title">「文字色」と「背景色」の2色を決めて入力する</p>
+          <p class="step-desc">
+            資料の土台となる2色を指定します。ブランドカラーが決まっていない場合は、
+            <a href="https://colorable.jxnblk.com/" target="_blank" rel="noopener noreferrer" class="text-sky-600 font-semibold underline hover:text-sky-700">Colorable(https://colorable.jxnblk.com/)</a>
+            を使って、読みやすい文字色と背景色の組み合わせを先に決めることをおすすめします。カラーピッカーをクリックするか、HEXコード(<span class="font-mono">#RRGGBB</span>形式)を直接入力してください。「ブランド名」「用途メモ」「画像アスペクト比」は任意項目です。
+          </p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="flex-1">
+          <p class="step-title">「配色を設計する」ボタンを押す</p>
+          <p class="step-desc">
+            ボタンを押すと、以下の内容が自動生成されます。
+          </p>
+          <ul class="step-sublist">
+            <li>元配色の診断(コントラスト比・印象・向いている場面・避けるべき場面)</li>
+            <li>基本カラー設計表(15の役割色とそのHEXコード・用途)</li>
+            <li>パーツ別カラー(スライド背景、見出し、表、カードなど)</li>
+            <li>グラフ変換表とサンプルグラフ(縦棒・折れ線・ドーナツ)</li>
+            <li>グラフ形式別の配色の使い分け</li>
+            <li>推奨される色の使用比率</li>
+            <li>避けるべきNG配色とその代替案</li>
+            <li>運用時に役立つ実務メモ</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="flex-1">
+          <p class="step-title">結果を確認し、必要な形式で活用する</p>
+          <p class="step-desc">生成された結果は、用途に応じて3つの方法で活用できます。</p>
+          <ul class="step-sublist">
+            <li><strong>そのまま画面で確認する</strong>&mdash;各色のHEXコードと用途を見ながら、資料制作ツール(PowerPoint、Figma、Canvaなど)に手入力する。</li>
+            <li><strong>Markdownをコピーする</strong>&mdash;「設計結果をテキストで確認・コピー」欄から、全設計内容をテキスト資料として社内共有やドキュメント化に利用する。</li>
+            <li><strong>画像としてダウンロードする</strong>&mdash;「画像として書き出す」欄から、「基本カラー設計表」と「グラフ変換表」をPNG画像として保存し、資料の巻末や共有資料にそのまま貼り付ける。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips -->
+  <section id="usage-tips" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10">
+    <h2 class="section-title"><i class="fa-solid fa-lightbulb text-amber-500"></i>使いこなしのポイント</h2>
+    <div class="grid sm:grid-cols-2 gap-4 mt-6 text-sm">
+      <div class="tip-guide-box">
+        <p class="font-bold text-slate-700 mb-1"><i class="fa-solid fa-check text-emerald-500 mr-1"></i>入力した2色は「表紙用の色」として残る</p>
+        <p class="text-slate-500">元の2色は資料全体の背景には使わず、表紙や強調ページなど、印象を伝えたい場面に限定して使うのが基本の考え方です。</p>
+      </div>
+      <div class="tip-guide-box">
+        <p class="font-bold text-slate-700 mb-1"><i class="fa-solid fa-check text-emerald-500 mr-1"></i>本文には「通常背景色」を使う</p>
+        <p class="text-slate-500">元の背景色が鮮やかすぎる場合、本文スライドや表には自動生成された淡い「通常背景」を使うことで、長時間の閲覧でも疲れにくくなります。</p>
+      </div>
+      <div class="tip-guide-box">
+        <p class="font-bold text-slate-700 mb-1"><i class="fa-solid fa-check text-emerald-500 mr-1"></i>コントラスト比のバッジを確認する</p>
+        <p class="text-slate-500">緑色のバッジ(AA適合)が付いた色の組み合わせは本文として安心して使えます。黄色や赤のバッジは見出しや装飾用途に限定してください。</p>
+      </div>
+      <div class="tip-guide-box">
+        <p class="font-bold text-slate-700 mb-1"><i class="fa-solid fa-check text-emerald-500 mr-1"></i>グラフの色の意味は固定する</p>
+        <p class="text-slate-500">「主役データ」「比較データ」などの色の意味を資料全体で統一すると、読み手が直感的にグラフを理解できるようになります。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq-section" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10">
+    <h2 class="section-title"><i class="fa-solid fa-circle-question"></i>よくある質問</h2>
+    <div class="space-y-4 mt-6">
+      <div class="faq-item">
+        <p class="faq-q">Q. 入力した色や生成結果はどこかに保存されますか?</p>
+        <p class="faq-a">A. いいえ。すべての計算はお使いのブラウザの中だけで行われ、外部サーバーへの送信・保存は一切行いません。ページを閉じると結果は消えます。必要な場合は事前にMarkdownコピーまたは画像ダウンロードをしてください。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q. どの色を入れればいいか分かりません。</p>
+        <p class="faq-a">A. すでにお持ちのブランドカラー、ロゴの色、または現在使っている資料の文字色・背景色をそのまま入力してください。決まっていない場合は、画面上部の「サンプルで試す」ボタンから既存の配色例を試すか、<a href="https://colorable.jxnblk.com/" target="_blank" rel="noopener noreferrer" class="text-sky-600 font-semibold underline">Colorable</a>で読みやすい組み合わせを先に確認することをおすすめします。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q. 生成された色は必ず守らなければいけませんか?</p>
+        <p class="faq-a">A. いいえ、あくまで設計の出発点です。コントラスト比やNG配色の指摘を参考にしつつ、実際のブランドガイドラインや資料の目的に応じて微調整してご利用ください。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q. PowerPointやFigmaに直接連携できますか?</p>
+        <p class="faq-a">A. 現在は自動連携機能はありません。表示されたHEXコードを各ツールのカラーピッカーにコピー&ペーストしてご利用いただくか、書き出したPNG画像を配色リファレンスとして資料に貼り付けてご活用ください。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q. スマートフォンでも使えますか?</p>
+        <p class="faq-a">A. はい。レスポンシブ対応しているため、スマートフォンやタブレットでも入力・確認が可能です。ただし画像書き出しや詳細な表の確認はPC・タブレットでの利用を推奨します。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="guide-cta" class="bg-gradient-to-br from-sky-600 to-indigo-700 text-white rounded-2xl shadow-lg p-6 sm:p-10 text-center">
+    <p class="text-sm sm:text-base font-medium mb-5">準備ができたら、実際に配色を設計してみましょう。</p>
+    <a href="index.html#input-section" class="inline-flex items-center gap-2 bg-white text-sky-700 font-bold text-sm px-8 py-3.5 rounded-xl shadow-md hover:bg-sky-50 transition">
+      <i class="fa-solid fa-wand-magic-sparkles"></i> アプリで配色を設計する
+    </a>
+  </section>
+
+</main>
+
+<footer id="site-footer" class="border-t border-slate-200 mt-10 py-8 text-center text-xs text-slate-400">
+  <p>資料用カラー設計アドバイザー(Colorable Convert) &mdash; すべての処理はブラウザ内で実行され、外部送信は行われません。</p>
+</footer>
+
+</body>
+</html>

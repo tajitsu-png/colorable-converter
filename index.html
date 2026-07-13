@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>資料用カラー設計アドバイザー | Colorable Convert</title>
+<meta name="description" content="文字色と背景色の2色から、スライド・表・図解・グラフで使える統一配色を自動設計するWebアプリ。WCAGコントラスト検証、基本カラー表、パーツ別配色、グラフ配色、NG配色、画像書き出しに対応。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Noto Sans JP', 'sans-serif'],
+          mono: ['JetBrains Mono', 'monospace']
+        }
+      }
+    }
+  }
+</script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+<header id="site-header" class="border-b border-slate-200 bg-white/90 backdrop-blur sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-600 to-indigo-700 flex items-center justify-center text-white shadow-md shrink-0">
+        <i class="fa-solid fa-swatchbook text-lg"></i>
+      </div>
+      <div>
+        <h1 class="text-base sm:text-lg font-bold leading-tight">資料用カラー設計アドバイザー</h1>
+        <p class="text-[11px] sm:text-xs text-slate-500 leading-tight">Colorable Convert &mdash; 2色から資料全体の配色システムを設計</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="guide.html" class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 bg-slate-100 border border-slate-200 rounded-full px-4 py-2 hover:bg-slate-200 transition">
+        <i class="fa-solid fa-book-open"></i> <span class="hidden sm:inline">使い方ガイド</span>
+      </a>
+      <a href="#input-section" class="hidden sm:inline-flex items-center gap-2 text-xs font-semibold text-sky-700 bg-sky-50 border border-sky-200 rounded-full px-4 py-2 hover:bg-sky-100 transition">
+        <i class="fa-solid fa-play"></i> 今すぐ設計する
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+  <!-- Hero / Intro -->
+  <section id="intro-section" class="grid lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <p class="text-xs font-bold tracking-wider text-sky-600 mb-2">DATA-DRIVEN COLOR SYSTEM DESIGNER</p>
+      <h2 class="text-2xl sm:text-3xl font-black leading-snug mb-3">文字色と背景色の2色から、<br class="hidden sm:block">資料全体の「同じ色の世界観」を自動設計します。</h2>
+      <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+        入力した2色を「シグネチャー配色」として保持しつつ、WCAGコントラスト検証に基づき、本文・見出し・主役色・比較色・強調色・グラフ配色までを一貫したロジックで自動展開します。表紙だけで終わらない、本文・表・図解・グラフに耐える資料用配色システムです。
+      </p>
+      <div class="flex flex-wrap gap-2 mt-5 text-xs">
+        <span class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 font-medium"><i class="fa-solid fa-check text-emerald-500 mr-1"></i>WCAGコントラスト自動計算</span>
+        <span class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 font-medium"><i class="fa-solid fa-check text-emerald-500 mr-1"></i>役割色15種を自動展開</span>
+        <span class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 font-medium"><i class="fa-solid fa-check text-emerald-500 mr-1"></i>グラフ配色の意味を固定</span>
+        <span class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 font-medium"><i class="fa-solid fa-check text-emerald-500 mr-1"></i>PNG画像として書き出し</span>
+      </div>
+    </div>
+    <div id="quick-samples" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+      <div>
+        <h3 class="text-sm font-bold text-slate-700 mb-3"><i class="fa-solid fa-bolt text-amber-500 mr-1.5"></i>サンプルで試す</h3>
+        <div class="space-y-2" id="sample-buttons"></div>
+      </div>
+      <p class="text-[11px] text-slate-400 mt-4 leading-relaxed">クリックすると入力欄に反映されます。そのまま「配色を設計する」を押してください。</p>
+    </div>
+  </section>
+
+  <!-- Input Section -->
+  <section id="input-section" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+    <h2 class="text-lg font-bold mb-1 flex items-center gap-2"><i class="fa-solid fa-sliders text-sky-600"></i>色を入力する</h2>
+    <p class="text-xs text-slate-500 mb-2">必須は「文字色」と「背景色」の2つだけです。任意項目は結果表示のラベルに反映されます。</p>
+    <p class="text-xs text-slate-500 mb-6">「文字色」と「背景色」は、【Colorable <a href="https://colorable.jxnblk.com/" target="_blank" rel="noopener noreferrer" class="text-sky-600 font-semibold underline hover:text-sky-700">https://colorable.jxnblk.com/</a>】を使って決定してください。</p>
+
+    <form id="color-form" class="grid md:grid-cols-2 gap-6">
+      <div class="space-y-5">
+        <div>
+          <label for="text-color-hex" class="block text-sm font-semibold text-slate-700 mb-1.5">文字色(Text) <span class="text-rose-500">必須</span></label>
+          <div class="flex items-center gap-3">
+            <input type="color" id="text-color-picker" value="#320730" class="w-12 h-12 rounded-lg border border-slate-300 cursor-pointer shrink-0">
+            <input type="text" id="text-color-hex" value="#320730" placeholder="#RRGGBB" class="flex-1 font-mono text-sm border border-slate-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none">
+          </div>
+        </div>
+        <div>
+          <label for="bg-color-hex" class="block text-sm font-semibold text-slate-700 mb-1.5">背景色(Background) <span class="text-rose-500">必須</span></label>
+          <div class="flex items-center gap-3">
+            <input type="color" id="bg-color-picker" value="#D0FAD2" class="w-12 h-12 rounded-lg border border-slate-300 cursor-pointer shrink-0">
+            <input type="text" id="bg-color-hex" value="#D0FAD2" placeholder="#RRGGBB" class="flex-1 font-mono text-sm border border-slate-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none">
+          </div>
+        </div>
+        <p id="hex-error" class="text-xs text-rose-600 hidden"><i class="fa-solid fa-circle-exclamation mr-1"></i></p>
+      </div>
+
+      <div class="space-y-5">
+        <div>
+          <label for="brand-name" class="block text-sm font-semibold text-slate-700 mb-1.5">ブランド名／資料名 <span class="text-slate-400 font-normal">任意</span></label>
+          <input type="text" id="brand-name" placeholder="未入力時は「Colorable Convert」" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none">
+        </div>
+        <div>
+          <label for="usage-note" class="block text-sm font-semibold text-slate-700 mb-1.5">用途・印象メモ <span class="text-slate-400 font-normal">任意</span></label>
+          <input type="text" id="usage-note" placeholder="例: 経営会議向けの落ち着いた資料" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none">
+        </div>
+        <div>
+          <span class="block text-sm font-semibold text-slate-700 mb-1.5">画像アスペクト比</span>
+          <div class="flex gap-2" id="aspect-toggle">
+            <button type="button" data-aspect="16:9" class="aspect-btn is-active flex-1 text-xs font-semibold border rounded-lg px-3 py-2.5">16:9(横長)</button>
+            <button type="button" data-aspect="4:3" class="aspect-btn flex-1 text-xs font-semibold border rounded-lg px-3 py-2.5">4:3</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-2 flex flex-col sm:flex-row items-center gap-3 pt-2">
+        <button type="submit" id="generate-btn" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-md shadow-sky-200 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> 配色を設計する
+        </button>
+        <p class="text-xs text-slate-400">すべての計算はブラウザ内で完結します(送信・保存はされません)。</p>
+      </div>
+    </form>
+  </section>
+
+  <!-- Results -->
+  <section id="results-section" class="hidden space-y-8">
+
+    <!-- Conclusion -->
+    <article id="conclusion-card" class="bg-gradient-to-br from-sky-600 to-indigo-700 text-white rounded-2xl shadow-lg p-6 sm:p-8">
+      <h2 class="text-xs font-bold tracking-wider text-sky-200 mb-2">結論</h2>
+      <p id="conclusion-text" class="text-sm sm:text-base leading-relaxed font-medium"></p>
+    </article>
+
+    <!-- Diagnosis -->
+    <article id="diagnosis-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <h2 class="section-title"><i class="fa-solid fa-stethoscope"></i>1. 元配色の診断</h2>
+      <div id="diagnosis-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5"></div>
+      <div id="diagnosis-notes" class="grid sm:grid-cols-3 gap-4 mt-5"></div>
+    </article>
+
+    <!-- Basic color table -->
+    <article id="basic-table-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <h2 class="section-title mb-0"><i class="fa-solid fa-table-cells"></i>2. 基本カラー設計表</h2>
+        <button data-copy-target="role-table-wrap" class="copy-btn"><i class="fa-regular fa-copy"></i> HEXをコピー</button>
+      </div>
+      <div class="overflow-x-auto mt-5" id="role-table-wrap">
+        <table class="min-w-full text-xs sm:text-sm" id="role-table"></table>
+      </div>
+    </article>
+
+    <!-- Parts -->
+    <article id="parts-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <h2 class="section-title"><i class="fa-solid fa-puzzle-piece"></i>3. パーツ別カラー</h2>
+      <div class="overflow-x-auto mt-5"><table class="min-w-full text-xs sm:text-sm" id="parts-table"></table></div>
+    </article>
+
+    <!-- Graph conversion -->
+    <article id="graph-table-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <h2 class="section-title"><i class="fa-solid fa-chart-column"></i>4. グラフ変換表</h2>
+      <div class="overflow-x-auto mt-5"><table class="min-w-full text-xs sm:text-sm" id="graph-table"></table></div>
+      <div class="grid md:grid-cols-3 gap-4 mt-6" id="sample-charts"></div>
+    </article>
+
+    <!-- Chart usage per type -->
+    <article id="chart-usage-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <h2 class="section-title"><i class="fa-solid fa-layer-group"></i>5. グラフ別の使い分け</h2>
+      <div class="overflow-x-auto mt-5"><table class="min-w-full text-xs sm:text-sm" id="chart-usage-table"></table></div>
+    </article>
+
+    <!-- Ratio -->
+    <article id="ratio-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <h2 class="section-title"><i class="fa-solid fa-chart-simple"></i>6. 使用比率</h2>
+      <div id="ratio-bar" class="w-full h-10 rounded-full overflow-hidden flex mt-5 border border-slate-200"></div>
+      <div id="ratio-legend" class="flex flex-wrap gap-3 mt-4 text-xs"></div>
+    </article>
+
+    <!-- NG -->
+    <article id="ng-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <h2 class="section-title"><i class="fa-solid fa-triangle-exclamation text-rose-500"></i>7. NG配色</h2>
+      <div class="grid gap-4 mt-5" id="ng-list"></div>
+    </article>
+
+    <!-- Tips -->
+    <article id="tips-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <h2 class="section-title"><i class="fa-solid fa-lightbulb text-amber-500"></i>8. 実務メモ</h2>
+      <ul id="tips-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5 text-sm"></ul>
+    </article>
+
+    <!-- Export markdown -->
+    <article id="markdown-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+        <h2 class="section-title mb-0"><i class="fa-solid fa-file-lines"></i>設計結果をテキストで確認・コピー</h2>
+        <button id="copy-markdown-btn" class="copy-btn"><i class="fa-regular fa-copy"></i> Markdownをコピー</button>
+      </div>
+      <textarea id="markdown-output" readonly class="w-full h-52 text-xs font-mono border border-slate-200 rounded-xl p-4 bg-slate-50 resize-none"></textarea>
+    </article>
+
+    <!-- Image export -->
+    <article id="export-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <div class="flex items-center justify-between flex-wrap gap-3 mb-2">
+        <h2 class="section-title mb-0"><i class="fa-solid fa-image"></i>画像として書き出す</h2>
+      </div>
+      <p class="text-xs text-slate-500 mb-6">チャット上の表と同じHEXを使用したインフォグラフィックをPNGでダウンロードできます。</p>
+
+      <div class="flex flex-wrap gap-3 mb-6">
+        <button id="download-slide1-btn" class="export-btn"><i class="fa-solid fa-download"></i> 1枚目(基本カラー設計表)をダウンロード</button>
+        <button id="download-slide2-btn" class="export-btn"><i class="fa-solid fa-download"></i> 2枚目(グラフ変換表)をダウンロード</button>
+      </div>
+
+      <div class="space-y-10 overflow-x-auto pb-4">
+        <div id="slide1-wrapper" class="mx-auto">
+          <div id="slide1-export" class="slide-canvas"></div>
+        </div>
+        <div id="slide2-wrapper" class="mx-auto">
+          <div id="slide2-export" class="slide-canvas"></div>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Empty state -->
+  <section id="empty-state" class="text-center py-16 text-slate-400">
+    <i class="fa-solid fa-palette text-4xl mb-4"></i>
+    <p class="text-sm">上の入力欄に2色を指定して「配色を設計する」を押すと、ここに結果が表示されます。</p>
+  </section>
+
+</main>
+
+<footer id="site-footer" class="border-t border-slate-200 mt-10 py-8 text-center text-xs text-slate-400">
+  <p>資料用カラー設計アドバイザー(Colorable Convert) &mdash; すべての処理はブラウザ内で実行され、外部送信は行われません。</p>
+</footer>
+
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50"></div>
+
+<script src="js/colorEngine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
